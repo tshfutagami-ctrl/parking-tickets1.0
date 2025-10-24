@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>駐車サービス按分アプリ (テナント用)</title>
+    <link rel="stylesheet" href="style.css"> <!-- CSSファイル -->
+</head>
+<body>
+    <div class="container">
+        <h1>駐車券按分入力</h1>
+
+        <!-- 駐車券ごとの入力フォーム -->
+        <div class="parking-ticket-form">
+            <div class="form-group">
+                <label for="ticketDate">日付：</label>
+                <input type="date" id="ticketDate"> <!-- 日付入力欄を追加 -->
+            </div>
+
+            <div class="form-group fee-input-group">
+                <label for="parkingTicketFee">この駐車券のサービス代金：</label>
+                <div>
+                    <input type="number" id="parkingTicketFee" value="500" min="0">
+                    <span class="unit">円</span>
+                </div>
+            </div>
+
+            <h2>買い上げ店舗と金額</h2>
+            <p class="instruction">買い上げのあった店舗（最大6店舗まで）を選択し、金額を入力してください。自店舗を必ず含めてください。</p>
+
+            <div id="shopInputsContainer">
+                <!-- 自店舗の入力行（JavaScriptで初期生成） -->
+                <!-- 他店舗の入力行（JavaScriptで追加） -->
+            </div>
+
+            <button type="button" id="addShopButton" class="btn secondary-btn">店舗を追加 (最大6店舗)</button>
+        </div>
+
+        <button type="button" id="registerTicketButton" class="btn primary-btn">この駐車券を登録する</button>
+
+        <hr>
+
+        <!-- これまでの登録結果の簡易表示エリア -->
+        <div class="summary-section">
+            <h2>これまでの登録概要</h2>
+            <p>※データはブラウザを閉じると消えます</p>
+            <table id="registeredTicketsSummary">
+                <thead>
+                    <tr>
+                        <th>登録No.</th>
+                        <th>日付</th> <!-- 日付の列を追加 -->
+                        <th>駐車券代金</th>
+                        <th>登録店舗数</th>
+                        <th>詳細</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- 登録済みの駐車券の概要がここに表示されます -->
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="4">累計駐車券代金</td> <!-- colspanを調整 -->
+                        <td id="totalRegisteredParkingFee">0 円</td>
+                    </tr>
+                </tfoot>
+            </table>
+            <button type="button" id="clearAllButton" class="btn danger-btn">全てクリア</button>
+        </div>
+
+        <!-- 個別駐車券の詳細モーダル（ポップアップ） -->
+        <div id="ticketDetailModal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <h3>駐車券詳細：登録No.<span id="modalTicketNo"></span></h3>
+                <p><strong>日付:</strong> <span id="modalTicketDate"></span></p> <!-- モーダルにも日付表示を追加 -->
+                <p><strong>サービス代金:</strong> <span id="modalParkingFee"></span> 円</p>
+                <h4>按分結果</h4>
+                <table class="modal-results-table">
+                    <thead>
+                        <tr>
+                            <th>店舗名</th>
+                            <th>買い上げ額</th>
+                            <th>割合</th>
+                            <th>負担額</th>
+                        </tr>
+                    </thead>
+                    <tbody id="modalResultsTableBody">
+                        <!-- 詳細な按分結果がここに表示されます -->
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">合計負担額</td>
+                            <td id="modalTotalBurdenAmount">0 円</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

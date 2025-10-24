@@ -1,0 +1,249 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 600px;
+    margin: 20px auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+h1, h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 1.8em;
+}
+
+h2 {
+    font-size: 1.4em;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+    margin-top: 30px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* 全てのinputとselectの基本スタイル */
+input[type="number"],
+input[type="date"], /* 日付入力欄にも適用 */
+select {
+    width: 100%; /* 基本的に親要素の幅いっぱいに広げる */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 1em;
+    margin-right: 0; /* デフォルトは0 */
+}
+
+/* 駐車サービス代金入力行の修正 */
+.fee-input-group div {
+    display: flex; /* inputとspanを横並びにする */
+    align-items: center; /* 垂直方向中央揃え */
+    width: 100%; /* 親要素の幅いっぱいに */
+}
+
+.fee-input-group input[type="number"] {
+    flex-grow: 1; /* inputが利用可能なスペースを全て使う */
+    margin-right: 5px; /* 「円」との間に少しスペース */
+}
+
+.fee-input-group .unit {
+    white-space: nowrap; /* 「円」が改行されないようにする */
+    font-weight: bold;
+}
+
+
+/* ボタンのスタイル */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.primary-btn {
+    background-color: #3498db;
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: #2980b9;
+}
+
+.secondary-btn {
+    background-color: #95a5a6;
+    color: white;
+}
+
+.secondary-btn:hover {
+    background-color: #7f8c8d;
+}
+
+.danger-btn {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.danger-btn:hover {
+    background-color: #c0392b;
+}
+
+.shop-input-row {
+    display: flex; /* 横並びにする */
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.shop-input-row select,
+.shop-input-row input[type="number"] {
+    flex: 1; /* スペースを均等に割り当てる */
+    margin-right: 5px;
+    width: auto; /* flexアイテムとして機能させるためauto */
+}
+
+.shop-input-row .remove-shop-btn {
+    width: auto; /* ボタン幅を自動調整 */
+    padding: 8px 12px;
+    margin-top: 0; /* 親のmargin-topを打ち消す */
+    font-size: 0.9em;
+    background-color: #e74c3c;
+    color: white;
+    border-radius: 4px;
+    flex-shrink: 0; /* 縮まないようにする */
+}
+.shop-input-row .remove-shop-btn:hover {
+    background-color: #c0392b;
+}
+
+/* テーブルスタイル */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #ecf0f1;
+    font-weight: bold;
+    color: #333;
+}
+
+tfoot td {
+    font-weight: bold;
+    background-color: #ecf0f1;
+}
+
+/* モーダル（ポップアップ）のスタイル */
+.modal {
+    display: none; /* 初期状態では非表示 */
+    position: fixed; /* 画面に固定 */
+    z-index: 1; /* 最前面に表示 */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* 内容が多すぎる場合にスクロール可能に */
+    background-color: rgba(0,0,0,0.4); /* 半透明の黒い背景 */
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto; /* 上下5%、左右中央に配置 */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 90%; /* スマホでの幅 */
+    max-width: 500px; /* PCでの最大幅 */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* スマホ対応（メディアクエリ） */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    .container {
+        padding: 20px;
+        margin: 10px auto;
+    }
+    h1 {
+        font-size: 1.5em;
+    }
+    h2 {
+        font-size: 1.2em;
+    }
+    input[type="number"],
+    input[type="date"], /* スマホ対応にも追加 */
+    select,
+    .btn {
+        font-size: 0.95em;
+        padding: 10px;
+    }
+    .shop-input-row {
+        flex-wrap: wrap; /* 要素が収まらない場合折り返す */
+    }
+    .shop-input-row select,
+    .shop-input-row input[type="number"] {
+        width: 100%; /* スマホでは縦に並べる */
+        margin-right: 0;
+        margin-bottom: 5px;
+    }
+    .shop-input-row .remove-shop-btn {
+        width: 100%; /* スマホではボタンもフル幅 */
+        margin-bottom: 5px;
+    }
+    th, td {
+        padding: 8px;
+        font-size: 0.9em;
+    }
+    .modal-content {
+        margin: 20px auto;
+        width: 95%;
+    }
+    .fee-input-group div {
+        flex-direction: row; /* 横並びを維持 */
+    }
+}
